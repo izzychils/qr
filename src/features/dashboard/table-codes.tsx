@@ -63,7 +63,7 @@ export function TableCodes() {
     anchor.href = url;
     anchor.download = `${safeFileName(site.name)}-table-${number}-qr.svg`;
     anchor.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     notify(`Table ${number} QR downloaded as SVG.`);
   };
 
@@ -73,6 +73,7 @@ export function TableCodes() {
       notify("The code is still rendering. Try again in a moment.");
       return;
     }
+    let url: string | null = null;
     try {
       const clone = source.cloneNode(true) as SVGElement;
       clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
@@ -81,11 +82,11 @@ export function TableCodes() {
       const data = new XMLSerializer().serializeToString(clone);
       const image = new Image();
       image.decoding = "sync";
-      const url = URL.createObjectURL(new Blob([data], { type: "image/svg+xml;charset=utf-8" }));
+      url = URL.createObjectURL(new Blob([data], { type: "image/svg+xml;charset=utf-8" }));
       await new Promise<void>((resolve, reject) => {
         image.onload = () => resolve();
         image.onerror = () => reject(new Error("QR image could not be drawn."));
-        image.src = url;
+        image.src = url as string;
       });
       const canvas = document.createElement("canvas");
       canvas.width = 900;
@@ -95,7 +96,6 @@ export function TableCodes() {
       context.fillStyle = "#ffffff";
       context.fillRect(0, 0, 900, 900);
       context.drawImage(image, 0, 0, 900, 900);
-      URL.revokeObjectURL(url);
 
       const pngUrl = canvas.toDataURL("image/png");
       const anchor = document.createElement("a");
@@ -105,10 +105,16 @@ export function TableCodes() {
       notify(`Table ${number} QR downloaded as PNG.`);
     } catch {
       notify("PNG export failed in this browser. The SVG download still works.");
+    } finally {
+      if (url) URL.revokeObjectURL(url);
     }
   };
 
   const downloadLinks = () => {
+    if (!ready || tables.length === 0) {
+      notify("Table list is still loading. Try again in a moment.");
+      return;
+    }
     const rows = [
       ["table", "zone", "seats", "link"],
       ...tables.map((table) => [
@@ -125,7 +131,7 @@ export function TableCodes() {
     anchor.href = url;
     anchor.download = "sideplate-table-links.csv";
     anchor.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     notify("All table links downloaded.");
   };
 

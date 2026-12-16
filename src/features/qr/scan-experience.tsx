@@ -77,7 +77,7 @@ export function ScanExperience() {
     anchor.href = url;
     anchor.download = `${safeFileName(site.name)}-table-${DEMO_TABLE}-qr.svg`;
     anchor.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     notify("Demo QR downloaded.");
   };
 

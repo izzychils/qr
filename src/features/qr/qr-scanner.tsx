@@ -52,6 +52,7 @@ export function QrScanner({
   const readerId = `qr-camera-${rawId}`;
   const fileReaderId = `qr-file-${rawId}`;
   const scannerRef = useRef<Html5Qrcode | null>(null);
+  const handledRef = useRef(false);
   const timerRef = useRef<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -93,8 +94,11 @@ export function QrScanner({
   };
 
   const accept = async (raw: string, simulated: boolean) => {
+    if (handledRef.current) return;
+    handledRef.current = true;
     const table = parseTableCode(raw, restaurant.tableCount);
     if (!table) {
+      handledRef.current = false;
       setError(
         `That code is not a Sideplate table code: “${raw.slice(0, 120)}”. Try a code from this demo.`,
       );
@@ -113,6 +117,7 @@ export function QrScanner({
     if (status === "starting" || status === "scanning") return;
     setError(null);
     setResult(null);
+    handledRef.current = false;
     setStatus("starting");
 
     try {
@@ -150,6 +155,7 @@ export function QrScanner({
     if (status === "starting" || status === "scanning" || status === "reading") return;
     setError(null);
     setResult(null);
+    handledRef.current = false;
     setStatus("reading");
 
     timerRef.current = window.setTimeout(() => {
@@ -166,6 +172,7 @@ export function QrScanner({
 
     setError(null);
     setResult(null);
+    handledRef.current = false;
     setStatus("reading");
 
     try {
