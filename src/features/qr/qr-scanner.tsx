@@ -16,6 +16,7 @@ import {
 import type { Html5Qrcode } from "html5-qrcode";
 import { restaurant } from "@/features/menu/data";
 import { tablePath, tableUrl, parseTableCode } from "@/features/qr/table-code";
+import { decodeWithJsQr } from "@/features/qr/fallback-decoder";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -55,6 +56,8 @@ export function QrScanner({
   const handledRef = useRef(false);
   const timerRef = useRef<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const activeRef = useRef(false);
+  const lastFallbackRef = useRef(0);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
@@ -82,6 +85,7 @@ export function QrScanner({
   }, []);
 
   const stopCamera = async () => {
+    activeRef.current = false;
     const scanner = scannerRef.current;
     scannerRef.current = null;
     if (!scanner) return;
@@ -127,6 +131,8 @@ export function QrScanner({
         formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE],
       });
       scannerRef.current = scanner;
+      activeRef.current = true;
+      lastFallbackRef.current = 0;
 
       await scanner.start(
         { facingMode: "environment" },
@@ -136,6 +142,27 @@ export function QrScanner({
         },
         () => {
           // A frame without a code is normal; keep the preview quiet.
+          // ZXing also misses some valid codes, so let jsQR back it up a few
+          // times per second on the square the preview shows.
+          if (!activeRef.current) return;
+          const now = Date.now();
+          if (now - lastFallbackRef.current < 250) return;
+          lastFallbackRef.current = now;
+          const video = document.getElementById(readerId)?.querySelector("video");
+          if (!video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) return;
+          const side = Math.min(video.videoWidth, video.videoHeight);
+          void decodeWithJsQr(video, side, side, {
+            x: (video.videoWidth - side) / 2,
+            y: (video.videoHeight - side) / 2,
+            width: side,
+            height: side,
+          })
+            .then((text) => {
+              if (text && activeRef.current) return accept(text, false);
+            })
+            .catch(() => {
+              // The backup decoder is best-effort.
+            });
         },
       );
       setStatus("scanning");
@@ -181,12 +208,28 @@ export function QrScanner({
         verbose: false,
         formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE],
       });
-      const decoded = await fileScanner.scanFile(file, false);
+      let decoded: string | null = null;
+      try {
+        decoded = await fileScanner.scanFile(file, false);
+      } catch {
+        decoded = null;
+      }
+      if (!decoded) {
+        // html5-qrcode (ZXing) misses some valid codes; jsQR reads them.
+        try {
+          const bitmap = await createImageBitmap(file);
+          decoded = await decodeWithJsQr(bitmap, bitmap.width, bitmap.height);
+          bitmap.close();
+        } catch {
+          decoded = null;
+        }
+      }
       try {
         fileScanner.clear();
       } catch {
         // Ignore teardown errors.
       }
+      if (!decoded) throw new Error("No QR code could be read from the image.");
       await accept(decoded, false);
     } catch {
       setError(

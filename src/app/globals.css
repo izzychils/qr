@@ -338,14 +338,21 @@
 /* The camera preview is injected by html5-qrcode; keep it inside the frame. */
 .qr-reader {
   position: relative;
+  overflow: hidden;
   background: #0b0b0b;
 }
 
+/* html5-qrcode crops frames using the video box aspect ratio. Keep the video at
+   its natural aspect ratio and centre it in the square, so the scan crop is not
+   squashed (a squashed crop stops QR codes from decoding). */
 .qr-reader video {
+  position: absolute;
+  top: 50%;
+  left: 0;
   width: 100% !important;
-  height: 100% !important;
+  height: auto !important;
   max-width: none !important;
-  object-fit: cover;
+  transform: translateY(-50%);
   display: block;
 }
 
