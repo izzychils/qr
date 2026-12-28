@@ -31,7 +31,7 @@ const steps = [
   },
   {
     title: "The menu opens",
-    copy: "That table's menu, shared bill and service requests are ready immediately.",
+    copy: "That table's menu, bill and service requests are ready immediately.",
   },
 ];
 

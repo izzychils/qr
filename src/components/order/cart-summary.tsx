@@ -49,7 +49,7 @@ export function CartSummary({
               The table is empty.
             </p>
             <p className="mx-auto mt-1.5 max-w-[230px] text-[12px] leading-relaxed text-muted">
-              Add a plate to start the bill. Everyone at the table can add to it.
+              Add a plate to start the bill. You can keep adding to it.
             </p>
             {onAddMore ? (
               <button

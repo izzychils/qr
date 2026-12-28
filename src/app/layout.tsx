@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const display = Inter_Tight({
@@ -15,13 +16,13 @@ const sans = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sideplate.online"),
+  metadataBase: new URL(site.url),
   title: {
     default: "Sideplate | Your website on every table",
     template: "%s | Sideplate",
   },
   description:
-    "Sideplate turns every restaurant table into a digital waiter: QR ordering, shared bills, a live kitchen display and one calm dashboard for the whole service.",
+    "Sideplate turns every restaurant table into a digital waiter: QR ordering, one bill per table, a kitchen display and one calm dashboard for the whole service.",
   icons: {
     icon: "/qr-logo.png",
     apple: "/qr-logo.png",
@@ -35,9 +36,6 @@ export const metadata: Metadata = {
     "restaurant dashboard",
     "Nigerian restaurants",
   ],
-  alternates: {
-    canonical: "/",
-  },
   robots: {
     index: true,
     follow: true,
@@ -58,7 +56,7 @@ export const metadata: Metadata = {
     title: "Sideplate | Your website on every table",
     description:
       "QR ordering, table service, kitchen operations and restaurant intelligence in one calm system.",
-    url: "https://sideplate.online",
+    url: site.url,
     siteName: "Sideplate",
     locale: "en_NG",
     type: "website",
@@ -67,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sideplate: your website on every table",
     description:
-      "QR ordering, shared bills, a live kitchen display and one calm dashboard for the whole service.",
+      "QR ordering, one bill per table, a kitchen display and one calm dashboard for the whole service.",
   },
 };
 
@@ -76,12 +74,12 @@ const structuredData = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://sideplate.online/#organization",
+      "@id": `${site.url}/#organization`,
       name: "Sideplate",
-      url: "https://sideplate.online",
+      url: site.url,
       email: "hello@sideplate.online",
       description:
-        "Sideplate turns every restaurant table into a digital waiter: QR ordering, shared bills, a live kitchen display and one dashboard for the whole service.",
+        "Sideplate turns every restaurant table into a digital waiter: QR ordering, one bill per table, a kitchen display and one dashboard for the whole service.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Lagos",
@@ -90,10 +88,10 @@ const structuredData = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://sideplate.online/#website",
-      url: "https://sideplate.online",
+      "@id": `${site.url}/#website`,
+      url: site.url,
       name: "Sideplate",
-      publisher: { "@id": "https://sideplate.online/#organization" },
+      publisher: { "@id": `${site.url}/#organization` },
       inLanguage: "en",
     },
     {
@@ -102,16 +100,16 @@ const structuredData = {
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "Restaurant ordering and kitchen management",
       operatingSystem: "Web browser",
-      url: "https://sideplate.online",
+      url: site.url,
       description:
-        "QR menu and table ordering, shared bills, a kitchen display system, table management and service insights for restaurants.",
+        "QR menu and table ordering, one bill per table, a kitchen display, table management and QR codes for restaurants.",
       featureList: [
         "QR menu and ordering",
         "Table management",
-        "Shared bills and checkout",
-        "Live kitchen display",
+        "One bill per table",
+        "Kitchen display",
         "Menu management",
-        "Service insights",
+        "QR codes for every table",
       ],
     },
   ],

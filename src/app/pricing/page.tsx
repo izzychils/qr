@@ -1,23 +1,24 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Check, Globe2, QrCode, ReceiptText, Wifi } from "lucide-react";
+import { pageMetadata } from "@/lib/metadata";
 import { Navbar } from "@/components/marketing/navbar";
 import { Footer } from "@/components/marketing/footer";
 import { ActionButton } from "@/components/ui/action-button";
 import { QrMark } from "@/components/ui/qr-mark";
 import { PricingTable } from "@/features/marketing/pricing-table";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Pricing",
+  path: "/pricing",
   description:
     "Simple pricing for one room, a full service or a restaurant group. Start with a free demo, no card needed.",
-};
+});
 
 const includes = [
   { icon: QrCode, title: "QR and NFC access", copy: "One code per table, printed once." },
-  { icon: ReceiptText, title: "Shared table bills", copy: "Every phone adds to the same receipt." },
+  { icon: ReceiptText, title: "One bill per table", copy: "Every order lands on the same receipt." },
   { icon: Wifi, title: "No guest app", copy: "Opens in the browser, no account." },
-  { icon: Globe2, title: "Local payments first", copy: "Paystack, transfer, USSD, cash." },
+  { icon: Globe2, title: "Local payments next", copy: "Planned: Paystack, transfer, USSD." },
 ];
 
 const faqs = [
@@ -34,7 +35,7 @@ const faqs = [
   {
     question: "What happens after the demo?",
     answer:
-      "This build is frontend only. A real deployment would connect the menu, staff accounts and payments to a backend and a Paystack account. Nothing is charged here.",
+      "Nothing is charged on this site today. Running your own room needs your menu, staff accounts and payments connected first, which is planned. Write to us and we will tell you when it opens.",
   },
 ];
 
@@ -150,7 +151,7 @@ export default function PricingPage() {
                 <ActionButton href="/order/table-12" variant="forest" size="md">
                   Open the demo
                 </ActionButton>
-                <ActionButton href="/faq" variant="outline" size="md">
+                <ActionButton href="/#faq" variant="outline" size="md">
                   Common questions
                 </ActionButton>
               </div>

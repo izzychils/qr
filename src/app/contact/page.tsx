@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { Mail, MapPin, Clock } from "lucide-react";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { PageShell, Section } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
-  description: `Talk to ${site.company} about Sideplate - demos, pricing, printed table cards or a real deployment.`,
-};
+  path: "/contact",
+  description: `Talk to ${site.company} about Sideplate - demos, pricing, printed table cards or service in your restaurant.`,
+});
 
 export default function ContactPage() {
   return (
@@ -14,7 +15,7 @@ export default function ContactPage() {
       eyebrow="Contact / talk to a person"
       title="Tell us about your room."
       intro="How many tables, how many sittings, and what the pass looks like on a Friday. That is usually enough for us to tell you whether Sideplate fits."
-      meta={`${site.companyLine} ${site.location}.`}
+      meta={site.location}
     >
       <Section title="Email us">
         <p>
@@ -75,9 +76,8 @@ export default function ContactPage() {
 
       <Section title="Before you write">
         <p>
-          This site is a frontend demonstration, so table 12 is a sample room and no real order is
-          ever received. Anything you send by email is read by {site.company}, not stored by the
-          demo.
+          Table 12 is a sample table, so an order placed there stays in your browser and no
+          restaurant receives it. Anything you send by email is read by {site.company}.
         </p>
       </Section>
 

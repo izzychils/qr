@@ -101,7 +101,7 @@ export function Hero() {
               </div>
 
               <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2">
-                {["No guest app", "No account", "One shared bill"].map((item) => (
+                {["No guest app", "No account", "One bill per table"].map((item) => (
                   <span key={item} className="flex items-center gap-1.5 text-[11.5px] font-medium text-forest/55">
                     <Check className="h-3 w-3 text-forest" strokeWidth={3} />
                     {item}
@@ -240,7 +240,7 @@ const features: { title: string; copy: string; scene: Scene }[] = [
         src: "/menu/glazed-chicken.jpg",
         alt: "Glazed chicken and mash served at the table",
         label: "Table 12 / Main",
-        meta: "Added to the shared bill",
+        meta: "Added to the table bill",
       },
       back: {
         src: "/menu/jollof-platter.jpg",
@@ -269,20 +269,20 @@ const features: { title: string; copy: string; scene: Scene }[] = [
     },
   },
   {
-    title: "One bill, every phone",
-    copy: "Everyone adds to the same table bill. Split it or settle it in one go when the plates are clear.",
+    title: "One bill per table",
+    copy: "Every order at a table lands on one bill. Settle it in one go when the plates are clear.",
     scene: {
       front: {
         src: "/menu/jollof-platter.jpg",
         alt: "A table order of jollof and plantain",
-        label: "Shared bill / 4 phones",
+        label: "Table 12 / one bill",
         meta: "₦43,120 / open",
       },
       back: {
         src: "/menu/creamy-pasta.jpg",
         alt: "Creamy chicken pasta",
         label: "Receipt / Table 12",
-        meta: "Paid with transfer",
+        meta: "Settled at the table",
       },
     },
   },
@@ -496,7 +496,7 @@ export function HowItWorks() {
           {
             number: "03",
             title: "One receipt, settled their way.",
-            copy: "Everyone adds to the same table. Split it across phones, pay with transfer, card or cash, and keep the receipt.",
+            copy: "Every order goes on one table bill with service and VAT shown. Paying by card or transfer online is planned.",
             visual: <ReceiptCard />,
           },
         ].map((step, index) => (
@@ -624,7 +624,7 @@ export function Surfaces() {
                   same price and the same honest availability.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2">
-                  {["Dish options", "Allergens", "Shared bill"].map((tag) => (
+                  {["Dish options", "Allergens", "Table bill"].map((tag) => (
                     <span key={tag} className="rounded-full bg-white px-3 py-1.5 text-[10.5px] font-medium text-forest/70">
                       {tag}
                     </span>
@@ -843,8 +843,8 @@ export function GuestStory() {
           <div className="mt-7 grid gap-x-6 gap-y-5 sm:grid-cols-2">
             {[
               ["No app, no account", "The menu opens in the browser. A name at checkout is optional."],
-              ["The bill belongs to the table", "Every phone adds to the same order, not four separate tabs."],
-              ["Split it, or pay it whole", "Transfer, card, USSD or cash. A receipt is kept."],
+              ["The bill belongs to the table", "Every order goes on one bill, not four separate tabs."],
+              ["Clear before you pay", "Service and VAT are shown as separate lines. Online payment is planned."],
               ["A person, in one tap", "The waiter request lands on the floor dashboard, not in a void."],
             ].map(([title, copy], index) => (
               <div key={title} className="border-t border-line pt-3">
@@ -971,13 +971,13 @@ export function Payments() {
     <section id="payments" className="scroll-mt-20 bg-white py-14 sm:py-20">
       <div className="shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
         <Reveal>
-          <p className="eyebrow text-muted">Payments / Nigeria first</p>
+          <p className="eyebrow text-muted">Payments / planned, Nigeria first</p>
           <h2 className="mt-4 max-w-[450px] text-[clamp(2rem,4.2vw,3.2rem)] font-extrabold leading-[0.98] tracking-[-0.06em] text-forest">
             Pay the way the room pays.
           </h2>
           <p className="mt-4 max-w-[400px] text-[13px] leading-[1.7] text-muted">
-            The bill is not one method. The table can split between a card, a transfer and cash,
-            and the pass still sees one settled receipt.
+            The bill is not one method. The plan is to let a table split between a card, a transfer
+            and cash, while the pass still sees one settled receipt.
           </p>
 
           <div className="mt-6 rounded-[24px] bg-[#f2f2f2] p-5">
@@ -988,8 +988,8 @@ export function Payments() {
               </p>
             </div>
             <p className="mt-3 text-[12.5px] leading-[1.7] text-muted">
-              Apple Pay and Google Pay are shown only when the provider, device and country
-              support them. In Nigeria, Paystack covers cards, transfer and USSD first. The QR
+              Apple Pay and Google Pay will be shown only when the provider, device and country
+              support them. In Nigeria, Paystack will cover cards, transfer and USSD first. The QR
               menu never depends on a wallet.
             </p>
             <div className="mt-4 flex items-center gap-3 rounded-[12px] bg-white px-3 py-2.5">
@@ -1153,7 +1153,7 @@ export function Closing() {
             </p>
             <p className="mt-1.5 text-[10px] text-muted">Billed ₦450,000 yearly / save ₦90,000</p>
             <ul className="mt-4 space-y-2 border-t border-line pt-4">
-              {["Up to 20 tables", "QR menus and shared bills", "Kitchen display, one station"].map((item) => (
+              {["Up to 20 tables", "QR menus and table bills", "Kitchen display, one station"].map((item) => (
                 <li key={item} className="flex items-start gap-2 text-[11.5px] text-forest/75">
                   <Check className="mt-0.5 h-3 w-3 shrink-0" strokeWidth={3} />
                   {item}
@@ -1184,7 +1184,7 @@ export function Faq() {
     {
       question: "Which payments can we take?",
       answer:
-        "In Nigeria the demo presents Paystack card, bank transfer, USSD and cash. Apple Pay and Google Pay are only surfaced where the provider, device and country support them. This build collects no money.",
+        "Online payment is planned: Paystack card, bank transfer and USSD, beside cash. Apple Pay and Google Pay will only appear where the provider, device and country support them. No money is collected on this site today.",
     },
     {
       question: "We already have a POS. Does this replace it?",
@@ -1194,7 +1194,7 @@ export function Faq() {
     {
       question: "What happens when the internet drops?",
       answer:
-        "In this frontend demo, state lives in the browser, so nothing leaves the device. A real deployment needs a local queue and a clear offline state before it can promise service without a connection.",
+        "Orders are kept in your browser today, so nothing leaves the device. Service for a whole room without a connection is planned, and we will not promise it before it works.",
     },
     {
       question: "Is the AI deciding prices?",

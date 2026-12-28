@@ -262,7 +262,7 @@ export function OrderExperience({ table }: { table: number }) {
                     Scanned at this table
                   </p>
                   <p className="mt-0.5 text-[11.5px] text-muted">
-                    No app, no account. Everyone can add to the shared bill.
+                    No app, no account. Every order goes on one table bill.
                   </p>
                 </div>
               </div>

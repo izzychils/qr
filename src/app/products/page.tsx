@@ -1,41 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { pageMetadata } from "@/lib/metadata";
+import { liveProducts, plannedFeatures } from "@/lib/products";
 import { site } from "@/lib/site";
-import { PageShell } from "@/components/marketing/page-shell";
+import { Bullets, PageShell, Section } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Products",
+  path: "/products",
   description:
     "The three surfaces of Sideplate: QR ordering for guests, the kitchen display for the pass, and one dashboard for the whole room.",
-};
-
-const products = [
-  {
-    name: "QR ordering",
-    audience: "For guests at the table",
-    copy: "One code per table opens the live menu in the browser. Guests order, add to the same bill and track their order without installing anything or creating an account.",
-    points: ["No app, no account", "Shared table bill", "Waiter call and order status"],
-    href: "/order/table-12",
-    cta: "Try table 12",
-  },
-  {
-    name: "Kitchen display",
-    audience: "For the pass and the kitchen",
-    copy: "Every ticket arrives in one queue the moment it is placed. Courses are marked, ready orders are cleared, and nothing is shouted across the room or re-keyed from paper.",
-    points: ["Live ticket queue", "Course and timing control", "Marked ready, cleared once"],
-    href: "/login",
-    cta: "Open the dashboard",
-  },
-  {
-    name: "Service dashboard",
-    audience: "For owners, managers and the front desk",
-    copy: "The whole room in one place: which tables are seated, what each owes, how the service is pacing, and the menu edits that apply to every table at once.",
-    points: ["Table and bill overview", "Menu and price control", "Service pace at a glance"],
-    href: "/login",
-    cta: "See the dashboard",
-  },
-];
+});
 
 export default function ProductsPage() {
   return (
@@ -43,10 +18,10 @@ export default function ProductsPage() {
       eyebrow="Products / one system, three surfaces"
       title="The menu, the pass and the front desk - on the same order."
       intro="Sideplate is one product made of three surfaces that read the same data. Pick the one you are responsible for; the others already agree with it."
-      meta={`${site.companyLine} Pricing starts with a free demo.`}
+      meta="Live now. Free to try."
     >
       <div className="grid gap-3 not-prose">
-        {products.map((product) => (
+        {liveProducts.map((product) => (
           <div key={product.name} className="rounded-[20px] bg-[#f2f2f2] p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-[18px] font-bold tracking-[-0.04em] text-forest">
@@ -79,6 +54,18 @@ export default function ProductsPage() {
           </div>
         ))}
       </div>
+
+      <Section title="How to try it">
+        <p>
+          Everything above works on this site today. Orders, tables and menu changes are kept in one
+          browser, so place an order at table 12, then open the dashboard on the same device to see
+          the ticket arrive.
+        </p>
+      </Section>
+
+      <Section title="Planned, not yet available">
+        <Bullets items={plannedFeatures} />
+      </Section>
 
       <section>
         <h2 className="text-[16px] font-bold tracking-[-0.03em] text-forest">

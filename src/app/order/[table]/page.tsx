@@ -28,7 +28,7 @@ export async function generateMetadata({
   const number = tableNumber(table) ?? 12;
   return {
     title: `Table ${number} menu`,
-    description: `Order from ${restaurant.name} at table ${number}. No app, no account, one shared bill.`,
+    description: `Order from ${restaurant.name} at table ${number}. No app, no account, one bill per table.`,
   };
 }
 

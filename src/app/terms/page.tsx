@@ -1,18 +1,19 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { PageShell, Section, Bullets } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Terms of Service",
-  description: `The terms that apply to using ${site.name}, a product of ${site.company}.`,
-};
+  path: "/terms",
+  description: `The terms that apply to using ${site.name}, a restaurant ordering and table service product.`,
+});
 
 export default function TermsPage() {
   return (
     <PageShell
       eyebrow="Terms / the plain version"
       title="What you can expect from us, and what we expect from you."
-      intro={`These terms govern your use of ${site.name}, a restaurant ordering and table management product from ${site.company}. By using the site you accept them.`}
+      intro={`These terms govern your use of ${site.name}, a restaurant ordering and table management product. By using the site you accept them.`}
       meta={`Last updated ${site.lastUpdated}`}
     >
       <Section title="Who you are agreeing with">
@@ -22,14 +23,14 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section title="This is a demonstration build">
+      <Section title="What is available today">
         <p>
-          The current site is a frontend demo. It has no backend, no payment processor and no
-          connection to a real kitchen. Orders, tables and staff sessions exist only in your
-          browser and can disappear if you clear site data.
+          {site.name} is live and free to try. It has no payment processor and no connection to a
+          real kitchen yet. Orders, tables and staff sessions exist only in your browser and
+          disappear if you clear site data.
         </p>
         <p>
-          No fee is charged and no service obligation is created by using the demo. A paid
+          No fee is charged and no service obligation is created by trying it. A paid
           relationship only begins under a separate written agreement.
         </p>
       </Section>
@@ -47,7 +48,7 @@ export default function TermsPage() {
 
       <Section title="Accounts and access">
         <p>
-          Staff sign-in on this build is a local demo. Where real accounts exist, you are
+          Staff sign-in is local to your browser. Where shared accounts exist, you are
           responsible for keeping credentials secure and for activity under your account, and you
           must tell us promptly if you believe access has been compromised.
         </p>
@@ -55,9 +56,9 @@ export default function TermsPage() {
 
       <Section title="Payments">
         <p>
-          {site.name} does not process payments on this build and never stores card details.
-          Restaurants that take payments in a live deployment do so through their own provider
-          (Paystack in Nigeria) under that provider's terms.
+          {site.name} does not process payments today and never stores card details. When online
+          payment opens, restaurants will take it through their own provider under that
+          provider's terms.
         </p>
       </Section>
 
@@ -71,7 +72,7 @@ export default function TermsPage() {
 
       <Section title="Availability and changes">
         <p>
-          The demo is provided as is, without warranties of any kind. We may change, suspend or
+          {site.name} is provided as is, without warranties of any kind. We may change, suspend or
           withdraw it at any time. We may update these terms; the date at the top of this page
           will change when we do.
         </p>
@@ -80,7 +81,7 @@ export default function TermsPage() {
       <Section title="Limitation of liability">
         <p>
           To the extent the law allows, {site.company} is not liable for indirect or consequential
-          loss, lost profits or lost data arising from use of this demonstration. Nothing here
+          loss, lost profits or lost data arising from use of the site. Nothing here
           limits liability that cannot lawfully be limited.
         </p>
       </Section>
@@ -104,16 +105,6 @@ export default function TermsPage() {
           .
         </p>
       </Section>
-
-      <section className="rounded-xl border border-line bg-[#f2f2f2] p-4">
-        <p className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-muted/60">
-          Demo note
-        </p>
-        <p className="mt-2 text-[10.5px] leading-relaxed text-muted">
-          These terms cover a prototype build and are not legal advice. They should be reviewed by
-          a qualified lawyer before a production launch.
-        </p>
-      </section>
     </PageShell>
   );
 }

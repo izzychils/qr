@@ -1,131 +1,109 @@
-import { Metadata } from "next";
-import { Navbar } from "@/components/marketing/navbar";
-import { Footer } from "@/components/marketing/footer";
-import { VerificationCard } from "@/components/verification-card";
+import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
+import { liveProducts, plannedFeatures } from "@/lib/products";
 import { site } from "@/lib/site";
+import { PageShell, Section, Bullets } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
-  title: "Company Verification | Sideplate",
+export const metadata = pageMetadata({
+  title: "Company Verification",
   description:
-    "Verify Sideplate's official registration and company details. Confirm the authenticity of our platform and services.",
-};
+    "Official company information for Sideplate: name, website, business email, location, products and current development stage.",
+  path: "/verify",
+});
+
+const linkClass =
+  "font-semibold text-forest underline decoration-tomato/40 underline-offset-2 hover:decoration-tomato";
+
+const details: { label: string; value: string; href?: string }[] = [
+  { label: "Company name", value: site.company },
+  ...(site.registrationNumber
+    ? [{ label: "Registration number", value: site.registrationNumber }]
+    : []),
+  { label: "Product", value: `${site.name}, QR ordering and table service for restaurants` },
+  { label: "Official website", value: site.url, href: site.url },
+  { label: "Business email", value: site.email, href: `mailto:${site.email}` },
+  { label: "Location", value: site.location },
+  { label: "Development stage", value: "Live to use in the browser. Connected restaurant service is planned." },
+  { label: "Price", value: "Free to try" },
+];
 
 export default function VerifyPage() {
   return (
-    <div className="min-h-screen bg-paper">
-      <Navbar />
-
-      <main>
-        {/* Hero Section */}
-        <section className="border-b border-line bg-surface">
-          <div className="shell py-16 sm:py-20">
-            <div className="mx-auto max-w-[720px] text-center">
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-pink/25 bg-pink/8 px-4 py-1.5">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-pink" />
-                <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-pink">
-                  Official Verification
-                </span>
-              </div>
-              <h1 className="display text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.04] text-forest">
-                Confirm Official Registration
-              </h1>
-              <p className="mx-auto mt-5 max-w-[560px] text-[13.5px] leading-relaxed text-muted">
-                Verify the authenticity of Sideplate and confirm official company
-                registration details. Enter a registration ID below to view verification
-                status.
-              </p>
+    <PageShell
+      eyebrow="Company Verification"
+      title="Official Sideplate company information."
+      intro="Use this page to confirm who Sideplate is, how to reach us, what the product does and which parts of it are live today."
+      meta={`Last updated ${site.lastUpdated}`}
+    >
+      <Section title="Company details">
+        <dl className="grid gap-3 sm:grid-cols-2">
+          {details.map((item) => (
+            <div key={item.label} className="rounded-[20px] bg-[#f2f2f2] p-4">
+              <dt className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-muted/70">
+                {item.label}
+              </dt>
+              <dd className="mt-1 break-words text-[12.5px] font-semibold text-forest">
+                {item.href ? (
+                  <a href={item.href} className="hover:text-tomato">
+                    {item.value}
+                  </a>
+                ) : (
+                  item.value
+                )}
+              </dd>
             </div>
-          </div>
-        </section>
+          ))}
+        </dl>
+      </Section>
 
-        {/* Verification Card */}
-        <section className="shell py-16 sm:py-20">
-          <VerificationCard />
-        </section>
+      <Section title="What Sideplate does">
+        <p>{site.description}</p>
+        <p>
+          It is used in a web browser at{" "}
+          <a className={linkClass} href={site.url}>
+            {site.url}
+          </a>
+          , with nothing to install. Orders, tables and menu changes are kept in the browser they
+          were made in, so you can{" "}
+          <Link href="/order/table-12" className={linkClass}>
+            place an order at table 12
+          </Link>{" "}
+          and follow it to the kitchen display on the same device.
+        </p>
+      </Section>
 
-        {/* Info Section */}
-        <section className="border-t border-line bg-surface">
-          <div className="shell py-16 sm:py-20">
-            <h2 className="mb-8 text-center text-[clamp(1.7rem,3vw,2.3rem)] font-semibold tracking-[-0.04em] text-forest">
-              Why Verify?
-            </h2>
-            <div className="grid gap-4 md:grid-cols-3">
-              <div className="card-paper hover-lift p-6">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-pink/20 bg-pink/8 text-pink">
-                  <svg
-                    className="h-5 w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="mb-2 text-[14.5px] font-semibold text-forest">Authenticity</h3>
-                <p className="text-[12.5px] leading-relaxed text-muted">
-                  Confirm you're working with the official Sideplate platform and not an
-                  impersonator.
-                </p>
-              </div>
+      <Section title="Live today">
+        <Bullets items={liveProducts.map((product) => `${product.name}: ${product.copy}`)} />
+      </Section>
 
-              <div className="card-paper hover-lift p-6">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-pink/20 bg-pink/8 text-pink">
-                  <svg
-                    className="h-5 w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="mb-2 text-[14.5px] font-semibold text-forest">Trust</h3>
-                <p className="text-[12.5px] leading-relaxed text-muted">
-                  Verify our registration details, operational status, and compliance
-                  certifications.
-                </p>
-              </div>
+      <Section title="Planned, not yet available">
+        <Bullets items={plannedFeatures} />
+      </Section>
 
-              <div className="card-paper hover-lift p-6">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-pink/20 bg-pink/8 text-pink">
-                  <svg
-                    className="h-5 w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="mb-2 text-[14.5px] font-semibold text-forest">Transparency</h3>
-                <p className="text-[12.5px] leading-relaxed text-muted">
-                  Access public records of our company registration and service offerings.
-                </p>
-              </div>
-            </div>
-            <p className="mt-8 text-center text-[11px] text-muted">
-              Last updated: {site.lastUpdated}
-            </p>
-          </div>
-        </section>
-      </main>
+      <Section title="How to confirm you are dealing with Sideplate">
+        <Bullets
+          items={[
+            `The official website is ${site.url}. The address without www redirects to it.`,
+            `The official business email is ${site.email}, on the same domain as the website.`,
+            "To check a message or an offer that uses our name, write to that address and ask us to confirm it.",
+          ]}
+        />
+      </Section>
 
-      <Footer />
-    </div>
+      <p>
+        <Link href="/about" className={linkClass}>
+          Read about Sideplate
+        </Link>
+        ,{" "}
+        <Link href="/products" className={linkClass}>
+          see the products
+        </Link>{" "}
+        or{" "}
+        <Link href="/contact" className={linkClass}>
+          contact us
+        </Link>
+        .
+      </p>
+    </PageShell>
   );
 }

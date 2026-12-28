@@ -221,7 +221,7 @@ export function LoginForm() {
             </button>
 
             <p className="mt-5 text-center text-[10.5px] leading-relaxed text-muted/70">
-              This is a frontend demo. The session and service data stay in this browser.
+              The session and service data stay in this browser.
               <br />
               Need access for a real restaurant?{" "}
               <Link href="/pricing" className="font-semibold text-forest underline underline-offset-2">
