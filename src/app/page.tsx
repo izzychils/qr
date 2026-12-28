@@ -9,7 +9,6 @@ import {
   Hero,
   HowItWorks,
   Payments,
-  Proof,
   RoomNote,
   Surfaces,
 } from "@/components/marketing/landing";
@@ -40,7 +39,6 @@ export default function HomePage() {
         <GuestStory />
         <AiBand />
         <Payments />
-        <Proof />
         <Closing />
         <Faq />
         <RoomNote />

@@ -20,7 +20,6 @@ import {
   ReceiptText,
   Smartphone,
   Sparkles,
-  Star,
   UtensilsCrossed,
   Wallet,
 } from "lucide-react";
@@ -199,20 +198,19 @@ export function Hero() {
 
 function TrustBar() {
   const stats = [
-    { value: "4.8", label: "guest rating" },
     { value: "18", label: "tables / one view" },
-    { value: "12m", label: "scan to first order" },
+    { value: "1", label: "bill per table" },
     { value: "0", label: "apps to install" },
   ];
 
   return (
     <div className="flex flex-col gap-6 border-b border-line py-8 sm:flex-row sm:items-end sm:justify-between sm:py-10">
       <h2 className="max-w-[300px] text-[26px] font-bold leading-[1.05] tracking-[-0.055em] text-forest sm:text-[30px]">
-        Trusted by <span className="bg-pink px-1.5">rooms</span>
+        Built for <span className="bg-pink px-1.5">rooms</span>
         <br />
         that move.
       </h2>
-      <div className="grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4 sm:gap-x-10">
+      <div className="grid grid-cols-3 gap-x-8 gap-y-5 sm:gap-x-10">
         {stats.map((stat) => (
           <div key={stat.label}>
             <p className="text-[30px] font-extrabold leading-none tracking-[-0.06em] text-forest">
@@ -1028,76 +1026,6 @@ export function Payments() {
             </p>
           </div>
         </Reveal>
-      </div>
-    </section>
-  );
-}
-
-export function Proof() {
-  const stories = [
-    {
-      quote:
-        "The QR menu paid for itself in the first weekend. Guests order a second drink without flagging anyone down, and the pass finally sees every ticket in one place.",
-      name: "Amaka O.",
-      role: "Owner / Ember & Rice",
-      initials: "AO",
-    },
-    {
-      quote:
-        "We run three rooms and two kitchens. The table board tells me where the night is stuck before a guest has to tell me.",
-      name: "Femi A.",
-      role: "General manager / The Yellow Room",
-      initials: "FA",
-    },
-    {
-      quote:
-        "The best part is what it does not do. No app, no account for the guest, no new hardware. They scan, order, and the kitchen gets it.",
-      name: "Nadia K.",
-      role: "Operations lead / Cedar Kitchen",
-      initials: "NK",
-    },
-  ];
-
-  return (
-    <section className="shell py-14 sm:py-20">
-      <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="eyebrow text-muted">From the rooms / demo stories</p>
-          <h2 className="mt-4 max-w-[540px] text-[clamp(2rem,4.2vw,3.2rem)] font-extrabold leading-[0.98] tracking-[-0.06em] text-forest">
-            The quieter service is the point.
-          </h2>
-        </div>
-        <p className="max-w-[240px] text-[11.5px] leading-relaxed text-muted">
-          Illustrative stories from the demo, not paid testimonials.
-        </p>
-      </Reveal>
-
-      <div className="mt-9 grid gap-3 lg:grid-cols-3">
-        {stories.map((story, index) => (
-          <Reveal key={story.name} delay={index * 60}>
-            <figure className="flex h-full flex-col rounded-[28px] border border-line bg-white p-6 sm:p-7">
-              <div className="flex items-center gap-0.5">
-                {Array.from({ length: 5 }).map((_, star) => (
-                  <Star key={star} className="h-3 w-3 fill-forest text-forest" />
-                ))}
-              </div>
-              <blockquote className="mt-5 text-[15px] font-medium leading-[1.55] tracking-[-0.02em] text-forest">
-                &ldquo;{story.quote}&rdquo;
-              </blockquote>
-              <figcaption className="mt-auto flex items-center gap-2.5 border-t border-line pt-5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-forest text-[9px] font-semibold text-cream">
-                  {story.initials}
-                </span>
-                <span>
-                  <span className="block text-[11.5px] font-semibold text-forest">{story.name}</span>
-                  <span className="mt-0.5 block text-[9px] uppercase tracking-[0.06em] text-muted/70">
-                    {story.role}
-                  </span>
-                </span>
-              </figcaption>
-            </figure>
-          </Reveal>
-        ))}
       </div>
     </section>
   );
